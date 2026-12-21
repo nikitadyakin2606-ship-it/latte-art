@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кофейная · Латте-арт · Дни 1–2</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0,1fr); background: #f4f4f1; color: #171717; font: 16px/1.5 system-ui, sans-serif; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 8px 12px; background: #fff; border-bottom: 1px solid #d9d9d3; }
+  button { min-height: 44px; padding: 8px 13px; border: 1px solid #c2c2b9; border-radius: 8px; color: #171717; background: #fff; cursor: pointer; font: inherit; }
+  button[aria-current="page"] { border-color: #171717; background: #171717; color: #fff; }
+  button:focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
+  main { min-height: 0; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<nav aria-label="Дни курса">
+  <button type="button" data-view="day-one" aria-current="page">День 1</button>
+  <button type="button" data-view="day-two">День 2</button>
+</nav>
+<main>
+  <iframe id="day-one" title="Первый день латте-арта"></iframe>
+  <iframe id="day-two" title="Второй день латте-арта" hidden></iframe>
+</main>
+<script>
+  const views = [...document.querySelectorAll('main > iframe')];
+  const tabs = [...document.querySelectorAll('[data-view]')];
+  const storageKey = 'kofeynaya.web.days12.view';
+
+  function show(viewId) {
+    for (const view of views) {
+      const selected = view.id === viewId;
+      view.hidden = !selected;
+      if (selected && !view.getAttribute('src')) {
+        view.src = viewId + '.html';
+      }
+    }
+    for (const tab of tabs) {
+      if (tab.dataset.view === viewId) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+    try { localStorage.setItem(storageKey, viewId); } catch {}
+  }
+
+  for (const tab of tabs) tab.addEventListener('click', () => show(tab.dataset.view));
+  window.addEventListener('message', event => {
+    if (event.data === 'kofeynaya:open-day-two') show('day-two');
+  });
+
+  let initial = 'day-one';
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (views.some(v => v.id === saved)) initial = saved;
+  } catch {}
+  show(initial);
+</script>
+</body>
+</html>

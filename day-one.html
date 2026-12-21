@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about: data:; img-src 'self' data:; media-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Кофейная · Первый день латте-арта</title>
+<style>
+:root { color-scheme: light; font: 16px/1.55 Arial, sans-serif; color: #171717; background: #f4f4f1; --line: #deded8; --muted: #555550; }
+* { box-sizing: border-box; }
+*[hidden] { display: none !important; }
+html { scroll-padding-top: 18px; }
+body { margin: 0; }
+main { max-width: 740px; min-height: 100dvh; margin: auto; padding: 28px 24px 30px; background: #fff; }
+header { border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+.brand { font-size: 12px; font-weight: 700; letter-spacing: 3px; }
+h1,h2 { line-height: 1.15; font-weight: 500; letter-spacing: -.02em; }
+h1 { margin: 24px 0 8px; font-size: clamp(31px, 6vw, 39px); }
+h2 { margin: 0 0 16px; font-size: 28px; }
+h3 { margin: 0 0 10px; font-size: 17px; }
+p { margin: 0 0 14px; }
+.muted { color: var(--muted); font-size: 14px; }
+.chapter { margin-top: 25px; }
+.copy p,.copy li { max-width: 68ch; }
+.copy ol,.cues ol { padding-inline-start: 24px; }
+.copy li,.cues li { margin-bottom: 8px; }
+.table-scroll { overflow: auto; margin: 12px 0; }
+table { border-collapse: collapse; min-width: 430px; text-align: left; font-size: 15px; }
+th,td { vertical-align: top; border-bottom: 1px solid var(--line); padding: 9px 12px 9px 0; }
+.disclosure { border-block-end: 1px solid var(--line); }
+summary { min-height: 46px; padding: 11px 0; cursor: pointer; font-weight: 600; }
+.inside { padding: 5px 0 12px; }
+iframe { display: block; width: 100%; height: 520px; border: 0; }
+.recap { margin-top: 21px; }
+.cues,.recap { border-top: 1px solid var(--line); padding-top: 18px; margin: 22px 0 0; }
+.question { min-width: 0; margin: 12px 0 18px; border: 0; padding: 0; }
+.question legend { padding: 0; margin: 0 0 10px; font-weight: 600; }
+.answers { display: grid; gap: 8px; }
+.answers button { font: inherit; text-align: left; min-height: 48px; padding: 10px 12px; border: 1px solid #c2c2b9; border-radius: 8px; background: #fff; color: inherit; cursor: pointer; }
+.answers button[aria-pressed="true"] { outline: 1px solid currentColor; outline-offset: -2px; }
+.answers button[data-result="correct"], .feedback[data-result="correct"] { background: #edf8f0; border-color: #24754a; color: #175b35; }
+.answers button[data-result="incorrect"], .feedback[data-result="incorrect"] { background: #fff1f0; border-color: #a83228; color: #8f281f; }
+.feedback { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; }
+.feedback:empty { display: none; }
+.question-nav,.day-nav { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.day-nav { position: sticky; bottom: 0; margin-top: 26px; padding: 12px 0 max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
+.day-nav .secondary { margin-right: auto; }
+.primary,.secondary { font: inherit; min-height: 46px; padding: 9px 14px; border: 1px solid #171717; border-radius: 8px; cursor: pointer; }
+.primary { color: #fff; background: #171717; }
+.secondary { color: #171717; background: #fff; border-color: #c2c2b9; }
+.primary:disabled { color: #595954; background: #e8e8e3; border-color: #e1e1da; cursor: default; }
+.example { margin: 0; }
+.example video { display: block; width: min(100%, 360px); height: auto; margin-inline: auto; background: #f4f4f1; }
+.example figcaption { margin-top: 12px; }
+.submission textarea { display: block; width: 100%; margin: 8px 0 12px; padding: 11px 12px; resize: vertical; border: 1px solid #c2c2b9; border-radius: 8px; color: inherit; background: #f4f4f1; font: inherit; }
+.submission-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.submission-actions a { display: inline-flex; align-items: center; text-decoration: none; }
+.submission [data-copy-status] { margin: 8px 0; }
+.submission [data-copy-status]:empty { display: none; }
+.submission-check { display: flex; gap: 9px; align-items: center; min-height: 44px; margin-top: 12px; cursor: pointer; }
+.submission-check input { width: 19px; height: 19px; accent-color: #171717; }
+:focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
+@media (max-width: 420px) { main { padding: 22px 18px 34px; } h2 { font-size: 24px; } }
+</style></head><body><main>
+<header><span class="brand">КОФЕЙНАЯ</span><h1>Первый день латте-арта</h1><span id="day-progress" class="muted" role="status"></span></header>
+<section id="welcome" class="chapter" data-step data-next="Начать" aria-labelledby="welcome-title">
+    <h2 id="welcome-title" tabindex="-1">Приветствие</h2><div class="copy"><p>Привет, я Никита, шеф-бариста «Кофейной», рад видеть тебя на курсе)</p>
+<p>Этот курс я готовлю для наших бариста, чтобы помочь тебе разобраться в латте-арте и научиться готовить капучино с однородным молоком и аккуратным рисунком</p>
+<p>Я объясню, что происходит с молоком при взбивании, как управлять питчером и какие движения нужны для сердца, тюльпана и розетты, а ты сможешь попробовать всё это на практике</p>
+<p>Начнём с основ и постепенно перейдём к рисункам, по ходу обучения можно задавать вопросы и показывать то, что пока не получается, чтобы я мог помочь разобраться и подсказать, что поправить)</p>
+</div>
+  </section>
+<section id="integration" class="chapter" data-step data-next="К разминке" aria-labelledby="integration-title" hidden>
+    <h2 id="integration-title" tabindex="-1">Интеграция и рисунок</h2><div class="copy"><p>Когда вливаем молоко в эспрессо, последовательно выполняем две задачи, сначала смешиваем их до однородной консистенции, затем создаём рисунок на поверхности</p>
+<p>Для этого нужно подготовить текучее взбитое молоко, в котором пена равномерно перемешана по всему объёму, такую текстуру будем подробно разбирать в задании по взбиванию</p>
+<p><strong>1 — Интеграция, смешиваем молоко с кофе</strong></p>
+<p>Смешивающие движения питчером называются интеграциями, во время них молоко и кофе закручиваются в чашке и соединяются</p>
+<p>На этом этапе сохраняем однородный кофейный цвет поверхности, на ней затем будет хорошо виден белый рисунок</p>
+<p>Чашку держим под углом около 45°, питчер располагаем выше неё, струю направляем в самую глубокую часть, чтобы содержимое чашки закручивалось</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Контрольная точка</th>
+<th>Что видим</th>
+<th>Что делаем</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Начало интеграции</td>
+<td>В наклонённой чашке эспрессо, питчер находится выше чашки</td>
+<td>Начинаем вливание в самую глубокую часть</td>
+</tr>
+<tr>
+<td>Смешивание</td>
+<td>Содержимое чашки закручивается, поверхность сохраняет ровный кофейный цвет</td>
+<td>Выполняем интеграции, сохраняя наклон чашки</td>
+</tr>
+<tr>
+<td>Завершение интеграции</td>
+<td>Чашка заполнена примерно на 50% объёма, поверхность однородного кофейного цвета</td>
+<td>Переходим к положению питчера для рисунка</td>
+</tr>
+</tbody></table></div>
+<p>50% означает половину объёма, на расширяющейся чашке этот уровень может находиться выше середины её высоты</p>
+<p><strong>2 — Переход к рисунку</strong></p>
+<p>После интеграций плавно приближаем носик почти вплотную к поверхности кофе, сохраняя струю и наклон чашки</p>
+<p>Когда носик находится у поверхности, начинаем движения выбранного рисунка, появляющийся белый элемент помогает проверить, что молоко формирует узор на поверхности</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Контрольная точка</th>
+<th>Что видим</th>
+<th>Что делаем</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Подводим носик</td>
+<td>После интеграции чашка заполнена примерно наполовину</td>
+<td>Приближаем носик к поверхности, продолжая вливание</td>
+</tr>
+<tr>
+<td>Начинаем рисунок</td>
+<td>Носик находится почти вплотную к поверхности</td>
+<td>Начинаем движения рисунка из его точки входа</td>
+</tr>
+<tr>
+<td>Проверяем результат движения</td>
+<td>На кофейной поверхности появляется белый молочный элемент</td>
+<td>Продолжаем формировать рисунок</td>
+</tr>
+</tbody></table></div>
+<p>У сердца, тюльпана и розетты свои точки входа и последовательности движений, перед каждым рисунком отдельно разберём, откуда начинаем, что меняем по мере наполнения чашки и как завершаем вливание</p>
+<p>Для завершения будем следить за объёмом напитка и кофейным контуром вокруг рисунка, точное завершающее движение покажу вместе с конкретным рисунком</p>
+<p>В первом задании потренируем начало струи и интеграции на воде, будем проверять положение рук, закручивание воды и заполнение чашки до половины объёма</p>
+<p>Белый рисунок будем оценивать позже, при работе с молоком и кофе</p>
+</div>
+  </section>
+<section id="warmup-theory" class="chapter" data-step data-next="Попробовать разминку" aria-labelledby="warmup-theory-title" hidden>
+    <h2 id="warmup-theory-title" tabindex="-1">Разминка пальцев</h2><div class="copy"><p>Когда вливаешь молоко в кофе, руки выполняют разную работу, одной ты держишь чашку и меняешь её наклон, другой управляешь питчером и направляешь струю</p>
+<p>В следующем упражнении над раковиной указательный палец будет задавать раскачивание питчера, при этом кисть должна оставаться расслабленной</p>
+<p>Поэтому первое упражнение посвящено мелкой моторике, так называют небольшие управляемые движения пальцев, сначала будем выполнять их отдельно, без чашки и питчера</p>
+<p>Начнём с упражнения «Кулак — ладонь», одна рука сжата в кулак, другая раскрыта ладонью вниз, затем руки одновременно меняют положения, здесь будем следить, чтобы обе руки участвовали и каждая выполняла своё движение</p>
+<p>В разминку также входят сгибание и разгибание пальцев обеих рук и самомассаж подушечек пальцев, при самомассаже пальцы разминают по очереди, затем меняют руки</p>
+<p>Выбери два-три упражнения и уделяй всей разминке 10–15 минут каждый день, к этим упражнениям будем возвращаться в следующих заданиях</p>
+<p>После разминки возьмём питчер с водой и проверим, удаётся ли начать раскачивание указательным пальцем, сохраняя расслабленную кисть</p>
+</div><details class="disclosure"><summary>Кулак и ладонь</summary><iframe title="Кулак и ладонь" data-module="fist"></iframe></details><details class="disclosure"><summary>Сгибание и разгибание пальцев</summary><iframe title="Сгибание и разгибание пальцев" data-module="flex"></iframe></details><details class="disclosure"><summary>Самомассаж подушечек пальцев</summary><iframe title="Самомассаж подушечек пальцев" data-module="massage"></iframe></details>
+  </section>
+<section id="warmup-practice" class="chapter" data-step data-next="К упражнению над раковиной" aria-labelledby="warmup-practice-title" hidden>
+    <h2 id="warmup-practice-title" tabindex="-1">Практика разминки</h2><details class="disclosure"><summary>Практика и самопроверка разминки</summary><iframe title="Практика и самопроверка разминки" data-module="warmup"></iframe></details>
+  </section>
+<section id="sink-theory" class="chapter" data-step data-next="Проверить себя" aria-labelledby="sink-theory-title" hidden>
+    <h2 id="sink-theory-title" tabindex="-1">Вода над раковиной</h2><div class="copy"><p>После разминки возьмём питчер с водой. Над раковиной ты сможешь сосредоточиться на двух вещах: как начать вливание и как раскачать питчер указательным пальцем. Когда добавим чашку, будем ещё следить за тем, куда попадает струя</p>
+<ol>
+<li>Держи питчер над раковиной и расслабь кисть. Дай носику свободно опуститься, чтобы пошла вода</li>
+<li>Когда вода пошла, легко качни питчер влево указательным пальцем. Кисть остаётся расслабленной, локоть на месте</li>
+<li>Дай питчеру самому вернуться вправо. Из этого положения указательным пальцем снова задай движение влево</li>
+</ol>
+<p>Проверь, с чего начинается раскачивание. Указательный палец задаёт движение влево, питчер сам возвращается вправо, локоть остаётся на месте</p>
+</div>
+  </section>
+<section id="sink-quiz" class="chapter" data-step data-next="Посмотреть видео" aria-labelledby="sink-quiz-title" hidden>
+    <h2 id="sink-quiz-title" tabindex="-1">Проверь себя · раковина</h2><div class="quiz" data-quiz="sink"><p class="muted" data-question-progress></p><fieldset class="question"><legend>Вода уже льётся. Чем ты задашь первое движение питчера влево?</legend><div class="answers"><button type="button" aria-pressed="false" data-correct="false" data-feedback="Неверно, оставь кисть расслабленной и задай движение влево указательным пальцем">Качну питчер кистью, локоть оставлю на месте</button><button type="button" aria-pressed="false" data-correct="true" data-feedback="Верно, указательный палец задаёт движение влево, а вправо питчер возвращается сам">Качну питчер указательным пальцем, локоть оставлю на месте</button></div><p class="feedback" role="status"></p></fieldset>
+    <div class="question-nav"><button type="button" class="secondary" data-prev-question>Предыдущий вопрос</button><button type="button" class="primary" data-next-question>Следующий вопрос</button></div>
+  </div>
+  </section>
+<section id="sink-example" class="chapter" data-step data-next="К практике" aria-labelledby="sink-example-title" hidden>
+    <h2 id="sink-example-title" tabindex="-1">Видео · вода над раковиной</h2><figure class="example"><video controls playsinline preload="metadata" aria-label="Начало струи над раковиной" width="672" height="848" src="media/m_014751e707.mp4"></video><figcaption>Посмотри, как опускается носик питчера и появляется струя</figcaption></figure>
+  </section>
+<section id="sink-practice" class="chapter" data-step data-next="К отправке видео" aria-labelledby="sink-practice-title" hidden>
+    <h2 id="sink-practice-title" tabindex="-1">Практика над раковиной</h2><div class="copy"><p>Возьми питчер с водой и держи его над раковиной</p>
+<ol>
+<li>Расслабь кисть и дай носику опуститься, чтобы пошла вода</li>
+<li>Указательным пальцем легко качни питчер влево и дай ему самому вернуться вправо</li>
+<li>Повтори раскачивание. Следи, чтобы локоть оставался на месте, а кисть не напрягалась</li>
+</ol>
+<p>Если заметишь, что качаешь питчер кистью или ведёшь за ним локоть, остановись и начни заново. Оставь локоть на месте и задай движение влево указательным пальцем</p>
+<p>Сними, как начинаешь вливание и раскачиваешь питчер. Это видео пойдёт первым при сдаче задания</p>
+</div><div class="cues"><h3>Ориентиры во время попытки</h3><ol><li>Дай носику опуститься, чтобы пошла вода</li><li>Пальцем задаёшь движение влево, вправо питчер возвращается сам</li></ol></div>
+  </section>
+<section id="sink-send" class="chapter" data-step data-next="К упражнению с чашкой" aria-labelledby="sink-send-title" hidden>
+    <h2 id="sink-send-title" tabindex="-1">Отправь видео над раковиной</h2><div class="submission">
+    <p>Прикрепи видео упражнения над раковиной в Telegram и добавь подпись по шаблону</p>
+    <label for="caption-sink">Подпись к видео</label>
+    <textarea id="caption-sink" rows="3" readonly>Имя и фамилия ______
+Кофейня № ______
+День 1 · Вода над раковиной</textarea>
+    <div class="submission-actions"><button type="button" class="secondary" data-copy-caption>Скопировать шаблон</button><a class="primary" href="https://t.me/+pIASoVwHsScyYWUy" target="_blank" rel="noopener noreferrer">Открыть чат для сдачи</a></div>
+    <p class="muted" data-copy-status role="status"></p>
+    <label class="submission-check"><input type="checkbox" data-submitted="sink"> Видео отправлено</label>
+  </div><div class="copy recap"><h3>Итог упражнения</h3><p>Над раковиной ты попробовал начать вливание и раскачать питчер указательным пальцем, сохраняя кисть расслабленной</p>
+<p>Теперь добавим чашку. Направим струю в её самую глубокую часть, а затем интеграциями закрутим воду в чашке. В капучино эти движения нужны, чтобы смешать молоко с эспрессо и получить поверхность ровного кофейного цвета перед рисунком</p>
+</div>
+  </section>
+<section id="cup-theory" class="chapter" data-step data-next="Проверить себя" aria-labelledby="cup-theory-title" hidden>
+    <h2 id="cup-theory-title" tabindex="-1">Интеграции с водой в чашке</h2><div class="copy"><p>Над раковиной ты попробовал начать струю и раскачать питчер. Теперь добавим чашку и посмотрим, как направить струю, чтобы вода внутри закрутилась</p>
+<p>Интеграции — это движения питчером, которыми мы закручиваем жидкость в чашке. Когда будем готовить капучино, эти движения помогут смешать молоко с эспрессо перед рисунком</p>
+<ol>
+<li><strong>Подготовь чашку.</strong> Держи кисти на уровне груди, локти направь вниз. Наклони чашку примерно на 45° и расположи питчер выше и правее неё. Найди самую глубокую часть чашки, туда направим первую струю</li>
+<li><strong>Начни вливание.</strong> Раскрути воду в питчере, затем дай носику свободно опуститься. Когда струя попадёт в намеченную точку, сделай два раскачивания, как над раковиной: указательный палец задаёт движение влево, питчер сам возвращается вправо</li>
+<li><strong>Сделай две интеграции.</strong> Двигай питчером от локтя в ту же сторону, в которую перед вливанием раскрутил воду в питчере. Сохраняй наклон чашки и смотри, закручивается ли в ней вода</li>
+</ol>
+<p>Закончи вливание, когда чашка заполнится примерно наполовину по объёму. Если чашка расширяется кверху, этот уровень может быть выше середины её высоты</p>
+</div>
+  </section>
+<section id="cup-quiz" class="chapter" data-step data-next="Посмотреть видео" aria-labelledby="cup-quiz-title" hidden>
+    <h2 id="cup-quiz-title" tabindex="-1">Проверь себя · интеграции</h2><div class="quiz" data-quiz="cup"><p class="muted" data-question-progress></p><fieldset class="question"><legend>Как держишь чашку и питчер перед вливанием?</legend><div class="answers"><button type="button" aria-pressed="false" data-correct="true" data-feedback="Верно, в этом положении можно направить струю в самую глубокую часть чашки">Чашка наклонена примерно на 45°, питчер выше и правее неё</button><button type="button" aria-pressed="false" data-correct="false" data-feedback="Неверно, наклони чашку примерно на 45° и расположи питчер выше и правее неё">Чашка стоит прямо, питчер прямо над её центром</button></div><p class="feedback" role="status"></p></fieldset><fieldset class="question"><legend>Куда должна попасть первая струя?</legend><div class="answers"><button type="button" aria-pressed="false" data-correct="false" data-feedback="Неверно, посмотри, где в наклонённой чашке самая глубокая часть, и направь струю туда">Ближе к приподнятому краю чашки</button><button type="button" aria-pressed="false" data-correct="true" data-feedback="Верно, это точка, в которую направляем струю в начале вливания">В самую глубокую часть наклонённой чашки</button></div><p class="feedback" role="status"></p></fieldset><fieldset class="question"><legend>Чашка уже наклонена. Как начнёшь вливание?</legend><div class="answers"><button type="button" aria-pressed="false" data-correct="true" data-feedback="Верно, сначала раскручиваем воду в питчере, затем даём носику свободно опуститься">Раскручу воду в питчере, затем опущу носик</button><button type="button" aria-pressed="false" data-correct="false" data-feedback="Неверно, перед тем как опустить носик, раскрути воду в питчере">Сразу опущу носик и начну лить</button></div><p class="feedback" role="status"></p></fieldset><fieldset class="question"><legend>Струя попала в нужную точку. Какие движения идут дальше?</legend><div class="answers"><button type="button" aria-pressed="false" data-correct="false" data-feedback="Неверно, сначала сделай два лёгких раскачивания, потом переходи к интеграциям">Две интеграции, затем два раскачивания</button><button type="button" aria-pressed="false" data-correct="true" data-feedback="Верно, после второго раскачивания начинаем интеграции">Два раскачивания, затем две интеграции</button></div><p class="feedback" role="status"></p></fieldset><fieldset class="question"><legend>Два раскачивания уже сделаны. Чем задаёшь движение питчера во время интеграций?</legend><div class="answers"><button type="button" aria-pressed="false" data-correct="true" data-feedback="Верно, интеграции выполняем от локтя">Локтем</button><button type="button" aria-pressed="false" data-correct="false" data-feedback="Неверно, указательный палец задаёт раскачивания, а после них начинаются движения от локтя">Указательным пальцем</button></div><p class="feedback" role="status"></p></fieldset><fieldset class="question"><legend>В какую сторону ведёшь интеграции?</legend><div class="answers"><button type="button" aria-pressed="false" data-correct="false" data-feedback="Неверно, вспомни, куда раскрутил воду перед вливанием, и веди интеграции в ту же сторону">В противоположную сторону от вращения воды в питчере</button><button type="button" aria-pressed="false" data-correct="true" data-feedback="Верно, направления вращения воды в питчере и интеграций совпадают">В ту же сторону, в которую раскрутил воду в питчере</button></div><p class="feedback" role="status"></p></fieldset><fieldset class="question"><legend>Что происходит с чашкой, пока ты делаешь интеграции?</legend><div class="answers"><button type="button" aria-pressed="false" data-correct="true" data-feedback="Верно, держи чашку под тем же углом, пока выполняешь интеграции">Сохраняю тот же наклон</button><button type="button" aria-pressed="false" data-correct="false" data-feedback="Неверно, на этом этапе наклон чашки сохраняется">Постепенно выпрямляю её</button></div><p class="feedback" role="status"></p></fieldset><fieldset class="question"><legend>Чашка наполняется. По чему видно, что интеграции получаются?</legend><div class="answers"><button type="button" aria-pressed="false" data-correct="false" data-feedback="Неверно, по уровню видно, сколько воды набралось. Чтобы проверить интеграции, смотри, закручивается ли вода">Вода просто поднимается по мере вливания</button><button type="button" aria-pressed="false" data-correct="true" data-feedback="Верно, при интеграциях вода движется по кругу">Вода в чашке закручивается</button></div><p class="feedback" role="status"></p></fieldset><fieldset class="question"><legend>Когда заканчиваешь вливание в этом упражнении?</legend><div class="answers"><button type="button" aria-pressed="false" data-correct="true" data-feedback="Верно, ориентир — половина того, сколько вмещает чашка">Когда чашка заполнена примерно на половину своего объёма</button><button type="button" aria-pressed="false" data-correct="false" data-feedback="Неверно, в чашке, которая расширяется кверху, половина объёма может оказаться выше середины её высоты">Когда вода дошла до середины высоты чашки</button></div><p class="feedback" role="status"></p></fieldset>
+    <div class="question-nav"><button type="button" class="secondary" data-prev-question>Предыдущий вопрос</button><button type="button" class="primary" data-next-question>Следующий вопрос</button></div>
+  </div>
+  </section>
+<section id="cup-example" class="chapter" data-step data-next="К практике" aria-labelledby="cup-example-title" hidden>
+    <h2 id="cup-example-title" tabindex="-1">Видео · интеграции в чашке</h2><figure class="example"><video controls playsinline preload="metadata" aria-label="Вливание воды в чашку" width="672" height="848" src="media/m_b54b49efac.mp4"></video><figcaption>Посмотри, куда попадает струя, как закручивается вода и когда вливание заканчивается</figcaption></figure>
+  </section>
+<section id="cup-practice" class="chapter" data-step data-next="К отправке видео" aria-labelledby="cup-practice-title" hidden>
+    <h2 id="cup-practice-title" tabindex="-1">Практика с чашкой</h2><div class="copy"><p>Возьми питчер с водой и чашку</p>
+<ol>
+<li>Подними кисти на уровень груди, локти направь вниз. Наклони чашку примерно на 45° и держи питчер выше и правее неё</li>
+<li>Раскрути воду в питчере, опусти носик и направь струю в самую глубокую часть чашки. Сделай два лёгких раскачивания указательным пальцем</li>
+<li>Сделай две интеграции от локтя в ту же сторону, в которую раскрутил воду в питчере. Сохраняй наклон чашки и закончи вливание, когда она заполнится примерно наполовину по объёму</li>
+</ol>
+<p>После попытки проверь три вещи. Вода в чашке закрутилась, наклон сохранился, чашка заполнилась примерно до половины объёма</p>
+<p>Если вода просто набиралась, попробуй ещё раз. Проследи, куда попадает первая струя и совпадает ли направление интеграций с тем, в котором ты раскрутил воду в питчере</p>
+<p>Сними попытку от начала струи до остановки. Это второе видео для сдачи, после упражнения над раковиной</p>
+</div><div class="cues"><h3>Ориентиры во время попытки</h3><ol><li>Начни вливание в самую глубокую часть чашки</li><li>Два раскачивания от пальца → Две интеграции от локтя</li><li>Половина объёма чашки — заканчивай вливание</li></ol></div>
+  </section>
+<section id="cup-send" class="chapter" data-step data-next="Посмотреть итог дня" aria-labelledby="cup-send-title" hidden>
+    <h2 id="cup-send-title" tabindex="-1">Отправь видео с чашкой</h2><div class="submission">
+    <p>Прикрепи видео интеграций с водой в Telegram и добавь подпись по шаблону</p>
+    <label for="caption-cup">Подпись к видео</label>
+    <textarea id="caption-cup" rows="3" readonly>Имя и фамилия ______
+Кофейня № ______
+День 1 · Интеграции с водой в чашке</textarea>
+    <div class="submission-actions"><button type="button" class="secondary" data-copy-caption>Скопировать шаблон</button><a class="primary" href="https://t.me/+pIASoVwHsScyYWUy" target="_blank" rel="noopener noreferrer">Открыть чат для сдачи</a></div>
+    <p class="muted" data-copy-status role="status"></p>
+    <label class="submission-check"><input type="checkbox" data-submitted="cup"> Видео отправлено</label>
+  </div>
+  </section>
+<section id="closing" class="chapter" data-step data-next="" aria-labelledby="closing-title" hidden>
+    <h2 id="closing-title" tabindex="-1">Итог первого дня</h2><div class="copy"><p>Сегодня ты попробовал начать вливание над раковиной, раскачать питчер указательным пальцем и закрутить воду в чашке интеграциями. С чашкой следил за наклоном и заканчивал вливание на половине объёма</p>
+<p>Завтра разомнём пальцы и повторим оба упражнения на воде. Затем возьмём ручку и разберём петельку на бумаге. Это движение понадобится для сердца и тюльпана</p>
+</div>
+  <button type="button" class="primary" id="day-two-start">Ко второму дню</button></section>
+<nav class="day-nav" aria-label="Шаги первого дня"><button type="button" id="day-prev" class="secondary" hidden>Назад</button><button type="button" id="day-next" class="primary">Начать</button></nav>
+</main><script type="application/json" id="embedded-modules">{"fist":"\u003c!doctype html>\n\u003chtml lang=\"ru\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003cmeta name=\"color-scheme\" content=\"light\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'\">\u003ctitle>Кофейная · Кулак и ладонь\u003c/title>\n\u003cstyle>\n:root{color-scheme:light;font:16px/1.55 Arial,sans-serif;color:#171717;background:#f4f4f1;--muted:#5a5a55;--line:#deded8}*{box-sizing:border-box}body{margin:0}main{max-width:620px;min-height:100dvh;background:white;margin:auto;padding:28px 24px 40px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:12px;letter-spacing:3px;font-weight:700}.context{font-size:12px;color:var(--muted)}h1,h2,p{margin:0}h1{font-size:34px;line-height:1.15;font-weight:500;letter-spacing:-.025em;margin:26px 0 16px}h2{font-size:19px;line-height:1.35;font-weight:500}.lead{color:var(--muted);margin-bottom:26px}.position{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);padding-top:18px;border-top:1px solid var(--line)}.hands{display:block;width:100%;height:auto;margin:12px 0 0}.pose-caption{font-size:16px;text-align:center;margin:6px 0 22px;min-height:50px;display:grid;align-content:center}.primary{font:inherit;min-height:52px;width:100%;padding:13px 18px;background:#171717;color:white;border:1px solid #171717;border-radius:10px;cursor:pointer}.hint{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.watch{border-block:1px solid var(--line);padding:22px 0;margin:28px 0}.watch p{margin-top:10px}.quiz>p{margin:10px 0 16px}.answers{display:grid;gap:10px}.answers button{font:inherit;font-size:15px;text-align:left;min-height:48px;padding:13px 14px;background:white;border:1px solid #bdbdb6;color:#171717;border-radius:8px;cursor:pointer}.answers button[aria-pressed=true]{border-color:#171717;background:#f2f2ee}.feedback{font-size:15px;margin-top:16px}.feedback:empty{display:none}button{touch-action:manipulation}button:focus-visible{outline:2px solid #171717;outline-offset:4px}::selection{background:#171717;color:#fff}.quiet{font-size:12px;color:var(--muted);margin-top:26px}@media(max-width:420px){:root{background:#fff}main{padding:22px 18px 34px}h1{font-size:30px}.context{font-size:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}\n\u003c/style>\u003c/head>\n\u003cbody>\u003cmain>\u003cheader>\u003cspan class=\"brand\">КОФЕЙНАЯ\u003c/span>\u003cspan class=\"context\">Разминка пальцев · показ\u003c/span>\u003c/header>\n\u003ch1>Кулак — ладонь\u003c/h1>\n\u003cp class=\"lead\">Вытяни руки вперёд на уровне груди, раскрытую ладонь направь вниз\u003c/p>\n\u003cdiv class=\"position\">\u003cspan id=\"position\">Положение 1 из 2\u003c/span>\u003cspan>Вид сверху на свои руки\u003c/span>\u003c/div>\n\u003csvg class=\"hands\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\" role=\"img\" aria-labelledby=\"hand-title hand-desc\">\u003ctitle id=\"hand-title\">Левая рука в кулаке, правая раскрыта\u003c/title>\u003cdesc id=\"hand-desc\">Вид сверху на тыльную сторону рук, раскрытая ладонь обращена вниз, большие пальцы находятся со стороны центра\u003c/desc>\u003crect width=\"640\" height=\"360\" fill=\"white\"/>\u003cdefs>\n    \u003cmarker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\u003cpath d=\"M1 1 L8 5 L1 9\" fill=\"none\" stroke=\"#171717\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\u003c/marker>\n    \u003cg id=\"open\" fill=\"white\" stroke=\"#171717\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n      \u003cpath d=\"M55 180 L54 149 C36 139 30 121 28 95 L25 60 C24 46 43 45 44 60 L46 92 L44 29 C43 12 64 12 65 29 L67 83 L67 15 C67 -1 89 -1 89 15 L89 82 L94 29 C96 12 116 15 114 31 L110 91 L119 68 C124 54 143 61 136 77 L122 109 C121 130 111 141 106 149 L107 180\"/>\n      \u003cpath d=\"M31 61 L38 61 M50 29 L58 29 M73 16 L82 16 M100 31 L108 32 M125 71 L132 74\" stroke-width=\"2.5\"/>\n      \u003cpath d=\"M111 97 C101 110 100 125 106 136 M59 155 L101 155\" stroke-width=\"2.3\"/>\n    \u003c/g>\n    \u003cg id=\"fist\" fill=\"white\" stroke=\"#171717\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n      \u003cpath d=\"M55 180 L52 150 C38 139 31 123 31 104 L31 78 C31 61 51 58 57 71 C56 51 79 48 85 65 C88 48 111 52 113 69 C119 57 137 64 139 79 L139 106 C143 125 130 139 108 151 L107 180\"/>\n      \u003cpath d=\"M57 72 L57 100 C57 111 42 114 34 108 M85 66 L85 97 C85 111 66 114 57 102 M113 70 L113 96 C113 107 97 112 86 100 M135 100 C126 97 117 100 111 108 L99 126 C94 135 102 144 111 140 L130 126\"/>\n      \u003cpath d=\"M105 127 L111 118 M60 157 L101 157\" stroke-width=\"2.3\"/>\n    \u003c/g>\n  \u003c/defs>\u003cg fill=\"#171717\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"24\">\u003ctext x=\"174\" y=\"37\">Левая\u003c/text>\u003ctext x=\"466\" y=\"37\">Правая\u003c/text>\u003c/g>\u003cuse id=\"left-hand\" href=\"#fist\" transform=\"translate(75 75) scale(1.08)\"/>\u003cuse id=\"right-hand\" href=\"#open\" transform=\"translate(565 75) scale(-1.08 1.08)\"/>\u003cg fill=\"#5a5a55\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"22\">\u003ctext id=\"left-label\" x=\"174\" y=\"320\">Кулак\u003c/text>\u003ctext id=\"right-label\" x=\"466\" y=\"320\">Ладонь вниз\u003c/text>\u003c/g>\u003c/svg>\n\u003cp class=\"pose-caption\" id=\"caption\">Левая рука сжата, правая раскрыта\u003c/p>\n\u003cbutton class=\"primary\" id=\"switch\" type=\"button\">Поменять положения рук\u003c/button>\n\u003cp class=\"hint\">Кнопка показывает следующее положение, обе руки меняются одновременно\u003c/p>\n\u003csection class=\"watch\">\u003ch2>На что смотреть\u003c/h2>\u003cp>Пока одна рука сжимается, другая раскрывается, затем они меняются ролями\u003c/p>\u003cp>Следи за обеими руками, чтобы одна не оставалась в прежнем положении\u003c/p>\u003c/section>\n\u003csection class=\"quiz\">\u003ch2>Проверь себя\u003c/h2>\u003cp>Как меняются положения рук в этом упражнении?\u003c/p>\u003cdiv class=\"answers\">\u003cbutton type=\"button\" data-answer=\"together\" aria-pressed=\"false\">Одновременно, одна сжимается, другая раскрывается\u003c/button>\u003cbutton type=\"button\" data-answer=\"separate\" aria-pressed=\"false\">Сначала меняется одна рука, потом другая\u003c/button>\u003c/div>\u003cp class=\"feedback\" id=\"feedback\" role=\"status\">\u003c/p>\u003c/section>\n\u003cp class=\"quiet\">Схема показывает два положения, скорость выполнения здесь не задаётся\u003c/p>\n\u003c/main>\u003cscript>\nlet second=false;\nconst get=id=>document.getElementById(id);\nget('switch').addEventListener('click',()=>{second=!second;get('left-hand').setAttribute('href',second?'#open':'#fist');get('right-hand').setAttribute('href',second?'#fist':'#open');get('left-label').textContent=second?'Ладонь вниз':'Кулак';get('right-label').textContent=second?'Кулак':'Ладонь вниз';const caption=second?'Левая рука раскрыта, правая сжата':'Левая рука сжата, правая раскрыта';get('caption').textContent=caption;get('hand-title').textContent=caption;get('position').textContent=second?'Положение 2 из 2':'Положение 1 из 2';});\ndocument.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));get('feedback').textContent=b.dataset.answer==='together'?'Да, руки меняют положения одновременно, затем повторяют смену в обратную сторону':'В этом упражнении руки меняют положения одновременно, переключи схему и сравни обе руки';}));\n\u003c/script>\u003c/body>\u003c/html>\n","flex":"\u003c!doctype html>\n\u003chtml lang=\"ru\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003cmeta name=\"color-scheme\" content=\"light\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'\">\u003ctitle>Кофейная · Сгибание пальцев\u003c/title>\n\u003cstyle>\n:root{color-scheme:light;font:16px/1.55 Arial,sans-serif;color:#171717;background:#f4f4f1;--muted:#5a5a55;--line:#deded8}*{box-sizing:border-box}body{margin:0}main{max-width:620px;min-height:100dvh;background:white;margin:auto;padding:28px 24px 40px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:12px;letter-spacing:3px;font-weight:700}.context{font-size:12px;color:var(--muted)}h1,h2,p{margin:0}h1{font-size:34px;line-height:1.15;font-weight:500;letter-spacing:-.025em;margin:26px 0 16px}h2{font-size:19px;line-height:1.35;font-weight:500}.lead{color:var(--muted);margin-bottom:26px}.position{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);padding-top:18px;border-top:1px solid var(--line)}.hands{display:block;width:100%;height:auto;margin:12px 0 0}.pose-caption{font-size:16px;text-align:center;margin:6px 0 22px;min-height:50px;display:grid;align-content:center}.primary{font:inherit;min-height:52px;width:100%;padding:13px 18px;background:#171717;color:white;border:1px solid #171717;border-radius:10px;cursor:pointer}.hint{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.watch{border-block:1px solid var(--line);padding:22px 0;margin:28px 0}.watch p{margin-top:10px}.quiz>p{margin:10px 0 16px}.answers{display:grid;gap:10px}.answers button{font:inherit;font-size:15px;text-align:left;min-height:48px;padding:13px 14px;background:white;border:1px solid #bdbdb6;color:#171717;border-radius:8px;cursor:pointer}.answers button[aria-pressed=true]{border-color:#171717;background:#f2f2ee}.feedback{font-size:15px;margin-top:16px}.feedback:empty{display:none}button{touch-action:manipulation}button:focus-visible{outline:2px solid #171717;outline-offset:4px}::selection{background:#171717;color:#fff}.quiet{font-size:12px;color:var(--muted);margin-top:26px}@media(max-width:420px){:root{background:#fff}main{padding:22px 18px 34px}h1{font-size:30px}.context{font-size:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}\n\u003c/style>\u003c/head>\n\u003cbody>\u003cmain>\u003cheader>\u003cspan class=\"brand\">КОФЕЙНАЯ\u003c/span>\u003cspan class=\"context\">Разминка пальцев · показ\u003c/span>\u003c/header>\n\u003ch1>Сгибание и разгибание пальцев\u003c/h1>\n\u003cp class=\"lead\">Посмотри, как меняется положение пальцев при сгибании и разгибании\u003c/p>\n\u003cdiv class=\"position\">\u003cspan id=\"position\">Положение 1 из 2\u003c/span>\u003cspan>Вид сверху на свои руки\u003c/span>\u003c/div>\n\u003csvg class=\"hands\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\" role=\"img\" aria-labelledby=\"hand-title hand-desc\">\u003ctitle id=\"hand-title\">Пальцы обеих рук разогнуты\u003c/title>\u003cdesc id=\"hand-desc\">Вид сверху на свои руки, сначала пальцы обеих рук разогнуты, затем согнуты\u003c/desc>\u003crect width=\"640\" height=\"360\" fill=\"white\"/>\u003cdefs>\n    \u003cmarker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\u003cpath d=\"M1 1 L8 5 L1 9\" fill=\"none\" stroke=\"#171717\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\u003c/marker>\n    \u003cg id=\"open\" fill=\"white\" stroke=\"#171717\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n      \u003cpath d=\"M55 180 L54 149 C36 139 30 121 28 95 L25 60 C24 46 43 45 44 60 L46 92 L44 29 C43 12 64 12 65 29 L67 83 L67 15 C67 -1 89 -1 89 15 L89 82 L94 29 C96 12 116 15 114 31 L110 91 L119 68 C124 54 143 61 136 77 L122 109 C121 130 111 141 106 149 L107 180\"/>\n      \u003cpath d=\"M31 61 L38 61 M50 29 L58 29 M73 16 L82 16 M100 31 L108 32 M125 71 L132 74\" stroke-width=\"2.5\"/>\n      \u003cpath d=\"M111 97 C101 110 100 125 106 136 M59 155 L101 155\" stroke-width=\"2.3\"/>\n    \u003c/g>\n    \u003cg id=\"fist\" fill=\"white\" stroke=\"#171717\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n      \u003cpath d=\"M55 180 L52 150 C38 139 31 123 31 104 L31 78 C31 61 51 58 57 71 C56 51 79 48 85 65 C88 48 111 52 113 69 C119 57 137 64 139 79 L139 106 C143 125 130 139 108 151 L107 180\"/>\n      \u003cpath d=\"M57 72 L57 100 C57 111 42 114 34 108 M85 66 L85 97 C85 111 66 114 57 102 M113 70 L113 96 C113 107 97 112 86 100 M135 100 C126 97 117 100 111 108 L99 126 C94 135 102 144 111 140 L130 126\"/>\n      \u003cpath d=\"M105 127 L111 118 M60 157 L101 157\" stroke-width=\"2.3\"/>\n    \u003c/g>\n  \u003c/defs>\u003cg fill=\"#171717\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"24\">\u003ctext x=\"174\" y=\"37\">Левая\u003c/text>\u003ctext x=\"466\" y=\"37\">Правая\u003c/text>\u003c/g>\u003cuse id=\"left-hand\" href=\"#open\" transform=\"translate(75 75) scale(1.08)\"/>\u003cuse id=\"right-hand\" href=\"#open\" transform=\"translate(565 75) scale(-1.08 1.08)\"/>\u003cg fill=\"#5a5a55\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" font-size=\"22\">\u003ctext id=\"left-label\" x=\"174\" y=\"320\">Разогнуты\u003c/text>\u003ctext id=\"right-label\" x=\"466\" y=\"320\">Разогнуты\u003c/text>\u003c/g>\u003c/svg>\n\u003cp class=\"pose-caption\" id=\"caption\">Пальцы обеих рук разогнуты\u003c/p>\n\u003cbutton class=\"primary\" id=\"switch\" type=\"button\">Согнуть пальцы\u003c/button>\n\u003cp class=\"hint\">Переключай схему и сравни согнутые и разогнутые пальцы\u003c/p>\n\u003csection class=\"watch\">\u003ch2>На что смотреть\u003c/h2>\u003cp>Пальцы сгибаются, затем снова разгибаются, смотри на изменение положения самих пальцев\u003c/p>\u003cp>В разминке должны участвовать обе руки\u003c/p>\u003c/section>\n\u003csection class=\"quiz\">\u003ch2>Проверь себя\u003c/h2>\u003cp>Какие руки нужно задействовать в этой разминке?\u003c/p>\u003cdiv class=\"answers\">\u003cbutton type=\"button\" data-answer=\"both\" aria-pressed=\"false\">Обе руки\u003c/button>\u003cbutton type=\"button\" data-answer=\"one\" aria-pressed=\"false\">Только ту руку, которой держу питчер\u003c/button>\u003c/div>\u003cp class=\"feedback\" id=\"feedback\" role=\"status\">\u003c/p>\u003c/section>\n\u003cp class=\"quiet\">Схема показывает два положения, скорость выполнения здесь не задаётся\u003c/p>\n\u003c/main>\u003cscript>\nlet second=false;\nconst get=id=>document.getElementById(id);\nget('switch').addEventListener('click',()=>{second=!second;const shape=second?'#fist':'#open',label=second?'Согнуты':'Разогнуты',caption=second?'Пальцы обеих рук согнуты':'Пальцы обеих рук разогнуты';get('left-hand').setAttribute('href',shape);get('right-hand').setAttribute('href',shape);get('left-label').textContent=label;get('right-label').textContent=label;get('caption').textContent=caption;get('hand-title').textContent=caption;get('position').textContent=second?'Положение 2 из 2':'Положение 1 из 2';get('switch').textContent=second?'Разогнуть пальцы':'Согнуть пальцы';});\ndocument.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));get('feedback').textContent=b.dataset.answer==='both'?'Да, в разминке участвуют обе руки, сгибаем и разгибаем пальцы каждой из них':'В разминке участвуют обе руки, посмотри на схему и проследи за пальцами каждой руки';}));\n\u003c/script>\u003c/body>\u003c/html>\n","massage":"\u003c!doctype html>\n\u003chtml lang=\"ru\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003cmeta name=\"color-scheme\" content=\"light\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'\">\u003ctitle>Кофейная · Самомассаж подушечек пальцев\u003c/title>\n\u003cstyle>\n:root{color-scheme:light;font:16px/1.55 Arial,sans-serif;color:#171717;background:#f4f4f1;--muted:#5a5a55;--line:#deded8}*{box-sizing:border-box}body{margin:0}main{max-width:620px;min-height:100dvh;background:white;margin:auto;padding:28px 24px 40px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:12px;letter-spacing:3px;font-weight:700}.context{font-size:12px;color:var(--muted)}h1,h2,p{margin:0}h1{font-size:34px;line-height:1.15;font-weight:500;letter-spacing:-.025em;margin:26px 0 16px}h2{font-size:19px;line-height:1.35;font-weight:500}.lead{color:var(--muted);margin-bottom:26px}.position{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);padding-top:18px;border-top:1px solid var(--line)}.hands{display:block;width:100%;height:auto;margin:12px 0 0}.pose-caption{font-size:16px;text-align:center;margin:6px 0 22px;min-height:50px;display:grid;align-content:center}.primary{font:inherit;min-height:52px;width:100%;padding:13px 18px;background:#171717;color:white;border:1px solid #171717;border-radius:10px;cursor:pointer}.hint{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}.watch{border-block:1px solid var(--line);padding:22px 0;margin:28px 0}.watch p{margin-top:10px}.quiz>p{margin:10px 0 16px}.answers{display:grid;gap:10px}.answers button{font:inherit;font-size:15px;text-align:left;min-height:48px;padding:13px 14px;background:white;border:1px solid #bdbdb6;color:#171717;border-radius:8px;cursor:pointer}.answers button[aria-pressed=true]{border-color:#171717;background:#f2f2ee}.feedback{font-size:15px;margin-top:16px}.feedback:empty{display:none}button{touch-action:manipulation}button:focus-visible{outline:2px solid #171717;outline-offset:4px}::selection{background:#171717;color:#fff}.quiet{font-size:12px;color:var(--muted);margin-top:26px}@media(max-width:420px){:root{background:#fff}main{padding:22px 18px 34px}h1{font-size:30px}.context{font-size:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}\n.contact circle{fill:white;stroke:#171717;stroke-width:2.5}.contact text{fill:#171717;font-size:19px;font-weight:700;text-anchor:middle;dominant-baseline:central}.contact.is-active circle{fill:#171717}.contact.is-active text{fill:white}.guide{stroke:#7b7b73;stroke-width:2;fill:none;stroke-linecap:round}.guide.is-active{stroke:#171717;stroke-width:3}.pose-caption{min-height:74px}.position span:last-child{text-align:right}.hands{margin-top:18px}@media(max-width:420px){.position{font-size:12px}.pose-caption{min-height:98px}}\n.hands-photo{position:relative;margin:20px -10px 16px}.hands-photo img{display:block;width:100%;height:auto}.contact-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.contact-overlay .contact circle{stroke-width:5}.contact-overlay .contact text{font-size:40px}.photo-guide{fill:none;stroke:#686861;stroke-width:5;stroke-linecap:round}.photo-guide.is-active{stroke:#171717;stroke-width:7}.photo-guide path,.photo-guide circle{paint-order:stroke;filter:drop-shadow(0 1px 1px white)}.pose-caption{min-height:74px;margin-top:0}.quiet{font-size:12px}@media(max-width:420px){.hands-photo{margin-inline:-8px}}\n.answers button[data-result=\"correct\"]{background:#edf8f0;border-color:#24754a;color:#175b35}.answers button[data-result=\"incorrect\"]{background:#fff1f0;border-color:#a83228;color:#8f281f}.answers button[data-result][aria-pressed=\"true\"]{border-width:2px;padding:12px 13px}.feedback[data-result]{padding:13px 14px;border-radius:8px}.feedback[data-result=\"correct\"]{background:#edf8f0;color:#175b35}.feedback[data-result=\"incorrect\"]{background:#fff1f0;color:#8f281f}\n\u003c/style>\u003c/head>\n\u003cbody>\u003cmain>\u003cheader>\u003cspan class=\"brand\">КОФЕЙНАЯ\u003c/span>\u003cspan class=\"context\">Разминка пальцев · показ\u003c/span>\u003c/header>\n\u003ch1>Самомассаж подушечек пальцев\u003c/h1>\n\u003cp class=\"lead\">Посмотри, как расположены пальцы обеих рук при самомассаже\u003c/p>\n\u003cfigure class=\"hands-photo\" role=\"group\" aria-label=\"Две руки при самомассаже подушечки пальца\">\n\u003cimg src=\"media/m_7f282bff4d.png\" alt=\"Массируемый палец вытянут, большой палец другой руки опирается на его ноготь сверху, два пальца поддерживают подушечку снизу\" width=\"1536\" height=\"1024\">\n\u003c/figure>\n\u003csection class=\"watch\">\u003ch2>Как расположить пальцы\u003c/h2>\u003cp>Большой палец другой руки поставь на ноготь массируемого пальца\u003c/p>\u003cp>Остальными пальцами разминай его подушечку снизу\u003c/p>\u003cp>Разминай пальцы по очереди, затем поменяй руки\u003c/p>\u003c/section>\n\u003csection class=\"quiz\">\u003ch2>Проверь себя\u003c/h2>\u003cp>Как расположить пальцы руки, которой разминаешь?\u003c/p>\u003cdiv class=\"answers\">\u003cbutton type=\"button\" data-answer=\"nail\" aria-pressed=\"false\">Большой палец на ногте, остальные пальцы под подушечкой\u003c/button>\u003cbutton type=\"button\" data-answer=\"pad\" aria-pressed=\"false\">Большой палец под подушечкой, остальные пальцы на ногте\u003c/button>\u003c/div>\u003cp class=\"feedback\" id=\"feedback\" role=\"status\">\u003c/p>\u003c/section>\n\u003cp class=\"quiet\">Иллюстрация показывает положение рук и места контакта, движение разминающих пальцев здесь не показано\u003c/p>\n\u003c/main>\u003cscript>\nconst get=id=>document.getElementById(id);\ndocument.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{\n document.querySelectorAll('[data-answer]').forEach(x=>{x.setAttribute('aria-pressed',String(x===b));x.dataset.result=x.dataset.answer==='nail'?'correct':'incorrect';});\n const correct=b.dataset.answer==='nail';\n get('feedback').dataset.result=correct?'correct':'incorrect';\n get('feedback').textContent=correct?'Верно, большой палец опирается на ноготь, остальные пальцы разминают подушечку снизу':'Неверно, здесь положения пальцев перепутаны, большой палец нужно поставить на ноготь, а остальными пальцами разминать подушечку снизу';\n}));\n\u003c/script>\u003c/body>\u003c/html>\n","warmup":"\u003c!doctype html>\n\u003chtml lang=\"ru\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n\u003ctitle>Кофейная · Практика разминки\u003c/title>\n\u003cstyle>\n  :root { color-scheme: light; font: 16px/1.55 Arial, sans-serif; color: #171717; background: #f4f4f1; }\n  * { box-sizing: border-box; }\n  [hidden] { display: none !important; }\n  body { margin: 0; }\n  main { max-width: 620px; min-height: 100dvh; margin: auto; padding: 28px 24px 40px; background: #fff; }\n  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #deded8; padding-bottom: 18px; }\n  .brand { font-size: 12px; font-weight: 700; letter-spacing: 3px; }\n  .stage, .count, .progress { color: #555550; font-size: 14px; }\n  h1 { margin: 25px 0 12px; font-size: clamp(28px, 6vw, 36px); font-weight: 500; line-height: 1.13; letter-spacing: -.025em; }\n  h2 { margin: 12px 0; line-height: 1.2; font-size: 25px; font-weight: 500; }\n  h3, legend { margin: 0 0 11px; font-size: 17px; font-weight: 600; }\n  p { margin: 0 0 14px; }\n  fieldset { margin: 25px 0 12px; padding: 0; border: 0; min-width: 0; }\n  .options { display: grid; gap: 8px; }\n  .options label { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 12px; border: 1px solid #c2c2b9; border-radius: 8px; cursor: pointer; }\n  input { flex: 0 0 18px; width: 18px; height: 18px; margin: 0; accent-color: #171717; }\n  .options label:has(input:checked) { border-color: #171717; background: #f4f4f1; }\n  button { font: inherit; cursor: pointer; }\n  .primary { width: 100%; min-height: 49px; padding: 10px 16px; border: 1px solid #171717; border-radius: 8px; background: #171717; color: #fff; }\n  .primary:disabled { border-color: #e1e1da; background: #e8e8e3; color: #595954; cursor: default; }\n  .back { min-height: 44px; border: 0; padding: 4px 0; margin-top: 7px; background: transparent; color: #171717; text-decoration: underline; text-underline-offset: 3px; }\n  button:focus-visible, input:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }\n  .progress { margin: 25px 0 8px; }\n  .check { margin: 24px 0 18px; padding-top: 19px; border-top: 1px solid #deded8; }\n  .check fieldset { margin: 15px 0 0; }\n  .summary { padding: 14px 0; margin: 0 0 14px; border-bottom: 1px solid #deded8; }\n  .summary ul { margin: 8px 0 0; padding-inline-start: 23px; }\n  @media (max-width: 420px) { main { padding: 22px 18px 34px; } }\n\u003c/style>\n\u003c/head>\n\u003cbody>\u003cmain>\n  \u003cheader>\u003cspan class=\"brand\">КОФЕЙНАЯ\u003c/span>\u003cspan class=\"stage\">Разминка пальцев\u003c/span>\u003c/header>\n  \u003ch1>Практика разминки\u003c/h1>\n  \u003csection id=\"choose\">\n    \u003cp>Разминай пальцы каждый день, выделяй 10–15 минут на всю разминку и задействуй обе руки\u003c/p>\n    \u003cfieldset>\n      \u003clegend>Выбери два или три упражнения\u003c/legend>\n      \u003cdiv class=\"options\">\n        \u003clabel>\u003cinput type=\"checkbox\" value=\"fist\">Кулак и ладонь\u003c/label>\n        \u003clabel>\u003cinput type=\"checkbox\" value=\"flex\">Сгибание и разгибание пальцев\u003c/label>\n        \u003clabel>\u003cinput type=\"checkbox\" value=\"massage\">Самомассаж подушечек пальцев\u003c/label>\n      \u003c/div>\n    \u003c/fieldset>\n    \u003cp class=\"count\" id=\"count\" role=\"status\">Выбрано 0 из 3\u003c/p>\n    \u003cbutton class=\"primary\" id=\"start\" type=\"button\" disabled>Начать разминку\u003c/button>\n  \u003c/section>\n  \u003csection id=\"practice\" hidden>\n    \u003cp class=\"progress\" id=\"progress\">\u003c/p>\n    \u003ch2 id=\"exercise-title\" tabindex=\"-1\">\u003c/h2>\n    \u003cp id=\"instructions\">\u003c/p>\n    \u003cdiv class=\"check\">\n      \u003ch3>Проверь себя\u003c/h3>\n      \u003cp id=\"criterion\">\u003c/p>\n      \u003cfieldset>\n        \u003clegend>Как получилось?\u003c/legend>\n        \u003cdiv class=\"options\">\n          \u003clabel>\u003cinput type=\"radio\" name=\"result\" value=\"done\">Получилось\u003c/label>\n          \u003clabel>\u003cinput type=\"radio\" name=\"result\" value=\"repeat\">Нужно повторить\u003c/label>\n        \u003c/div>\n      \u003c/fieldset>\n    \u003c/div>\n    \u003cbutton class=\"primary\" id=\"next\" type=\"button\" disabled>\u003c/button>\n    \u003cbutton class=\"back\" id=\"back\" type=\"button\">\u003c/button>\n  \u003c/section>\n  \u003csection id=\"finish\" hidden>\n    \u003ch2 id=\"finish-title\" tabindex=\"-1\">Итог разминки\u003c/h2>\n    \u003cdiv class=\"summary\" id=\"summary\">\u003c/div>\n    \u003ch3>Дальше возьмём питчер\u003c/h3>\n    \u003cp>В следующем упражнении возьмёшь питчер с водой и попробуешь раскачать его указательным пальцем, оставляя кисть расслабленной\u003c/p>\n    \u003cbutton class=\"back\" id=\"change\" type=\"button\">Вернуться к выбору упражнений\u003c/button>\n  \u003c/section>\n\u003c/main>\u003cscript>\n  const exercises = {\n    fist: {\n      title: 'Кулак и ладонь',\n      instructions: 'Вытяни руки вперёд на уровне груди. Одну сожми в кулак, другую раскрой ладонью вниз. Одновременно поменяй положения рук',\n      criterion: 'Одна рука раскрывается ладонью вниз в тот же момент, когда другая сжимается в кулак',\n    },\n    flex: {\n      title: 'Сгибание и разгибание пальцев',\n      instructions: 'Сгибай и разгибай пальцы обеих рук',\n      criterion: 'На каждой руке пальцы сгибаются и снова разгибаются',\n    },\n    massage: {\n      title: 'Самомассаж подушечек пальцев',\n      instructions: 'Большой палец другой руки поставь на ноготь. Остальными пальцами разминай подушечку снизу. Пройди пальцы по очереди, затем поменяй руки',\n      criterion: 'Большой палец опирается на ноготь, остальные разминают подушечку снизу. Ты поменял руки и повторил на другой',\n    },\n  };\n  const byId = id => document.getElementById(id);\n  const choices = [...document.querySelectorAll('#choose input')];\n  const results = [...document.querySelectorAll('[name=\"result\"]')];\n  const start = byId('start');\n  const next = byId('next');\n  const back = byId('back');\n  let selected = [];\n  let marks = {};\n  let index = 0;\n\n  function show(section) {\n    for (const id of ['choose', 'practice', 'finish']) byId(id).hidden = id !== section;\n  }\n\n  function renderExercise() {\n    const id = selected[index];\n    const exercise = exercises[id];\n    byId('progress').textContent = `Упражнение ${index + 1} из ${selected.length}`;\n    byId('exercise-title').textContent = exercise.title;\n    byId('instructions').textContent = exercise.instructions;\n    byId('criterion').textContent = exercise.criterion;\n    for (const result of results) result.checked = result.value === marks[id];\n    next.disabled = !marks[id];\n    next.textContent = index + 1 === selected.length ? 'Посмотреть итог' : 'Следующее упражнение';\n    back.textContent = index === 0 ? 'К выбору упражнений' : 'Предыдущее упражнение';\n    show('practice');\n    byId('exercise-title').focus();\n  }\n\n  for (const choice of choices) choice.addEventListener('change', () => {\n    const count = choices.filter(input => input.checked).length;\n    byId('count').textContent = `Выбрано ${count} из 3`;\n    start.disabled = count \u003c 2;\n  });\n\n  start.addEventListener('click', () => {\n    selected = choices.filter(input => input.checked).map(input => input.value);\n    marks = {};\n    index = 0;\n    renderExercise();\n  });\n\n  for (const result of results) result.addEventListener('change', () => {\n    marks[selected[index]] = result.value;\n    next.disabled = false;\n  });\n\n  next.addEventListener('click', () => {\n    if (index + 1 \u003c selected.length) {\n      index += 1;\n      renderExercise();\n      return;\n    }\n    const summary = byId('summary');\n    const list = document.createElement('ul');\n    for (const id of selected) {\n      const item = document.createElement('li');\n      const mark = marks[id] === 'done' ? 'получилось' : 'нужно повторить';\n      item.textContent = `${exercises[id].title} — ${mark}`;\n      list.append(item);\n    }\n    summary.replaceChildren(list);\n    show('finish');\n    byId('finish-title').focus();\n  });\n\n  function showChoices() {\n    show('choose');\n    choices[0].focus();\n  }\n  back.addEventListener('click', () => {\n    if (index === 0) {\n      showChoices();\n      return;\n    }\n    index -= 1;\n    renderExercise();\n  });\n  byId('change').addEventListener('click', showChoices);\n\u003c/script>\u003c/body>\u003c/html>\n"}</script><script>
+const modules = JSON.parse(document.getElementById('embedded-modules').textContent);
+for (const frame of document.querySelectorAll('iframe[data-module]')) {
+  const details = frame.closest('details');
+  details.addEventListener('toggle', () => {
+    if (!details.open || frame.hasAttribute('srcdoc')) return;
+    frame.addEventListener('load', () => {
+      const main = frame.contentDocument?.querySelector('main');
+      if (!main) return;
+      const resize = () => { frame.style.height = Math.ceil(main.getBoundingClientRect().height + 2) + 'px'; };
+      new ResizeObserver(resize).observe(main);
+      resize();
+    }, { once: true });
+    frame.srcdoc = modules[frame.dataset.module].replaceAll('min-height:100dvh','min-height:0').replaceAll('min-height: 100dvh','min-height: 0');
+  });
+}
+const pages = [...document.querySelectorAll('[data-step]')];
+const progressLabel = document.getElementById('day-progress');
+const previousStep = document.getElementById('day-prev');
+const nextStep = document.getElementById('day-next');
+const storageKey = 'kofeynaya-latte-art-day-one';
+let state = { step: 0, quiz: {}, submitted: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved && saved.quiz && typeof saved.quiz === 'object') {
+    const index = typeof saved.step === 'string' ? pages.findIndex(page => page.id === saved.step) : Math.min(saved.step, 6);
+    if (Number.isInteger(index) && index >= 0 && index < pages.length) state.step = index;
+    state.quiz = saved.quiz;
+    state.submitted = { sink: saved.submitted?.sink === true, cup: saved.submitted?.cup === true };
+  }
+} catch {}
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify({ ...state, step: pages[state.step].id })); } catch {}
+}
+
+const quizzes = new Map();
+for (const quiz of document.querySelectorAll('[data-quiz]')) {
+  const id = quiz.dataset.quiz;
+  const questions = [...quiz.querySelectorAll('.question')];
+  const stored = state.quiz[id] || {};
+  const answers = questions.map((_, index) => [0, 1].includes(stored.answers?.[index]) ? stored.answers[index] : null);
+  let index = Number.isInteger(stored.index) && stored.index >= 0 && stored.index < questions.length ? stored.index : 0;
+  const prev = quiz.querySelector('[data-prev-question]');
+  const next = quiz.querySelector('[data-next-question]');
+  const progress = quiz.querySelector('[data-question-progress]');
+  const complete = () => answers.every(answer => answer !== null);
+  quizzes.set(id, { complete });
+
+  function showAnswer(question, chosen) {
+    const buttons = [...question.querySelectorAll('button')];
+    const feedback = question.querySelector('.feedback');
+    const button = buttons[chosen];
+    for (const option of buttons) {
+      option.setAttribute('aria-pressed', String(option === button));
+      option.dataset.result = option.dataset.correct === 'true' ? 'correct' : 'incorrect';
+    }
+    feedback.dataset.result = button.dataset.result;
+    feedback.textContent = button.dataset.feedback;
+  }
+  function renderQuestion() {
+    questions.forEach((question, number) => { question.hidden = number !== index; });
+    progress.textContent = questions.length > 1 ? 'Вопрос ' + (index + 1) + ' из ' + questions.length : '';
+    progress.hidden = questions.length === 1;
+    prev.hidden = index === 0;
+    next.hidden = index + 1 === questions.length;
+    next.disabled = answers[index] === null;
+    state.quiz[id] = { index, answers };
+  }
+
+  for (const [number, question] of questions.entries()) {
+    const buttons = [...question.querySelectorAll('button')];
+    if (answers[number] !== null) showAnswer(question, answers[number]);
+    buttons.forEach((button, choice) => button.addEventListener('click', () => {
+      answers[number] = choice;
+      showAnswer(question, choice);
+      renderQuestion();
+      updateNavigation();
+      save();
+    }));
+  }
+  function moveQuestion(offset) {
+    index += offset;
+    renderQuestion();
+    questions[index].querySelector('button').focus();
+    save();
+  }
+  prev.addEventListener('click', () => moveQuestion(-1));
+  next.addEventListener('click', () => moveQuestion(1));
+  renderQuestion();
+}
+
+function updateNavigation() {
+  const page = pages[state.step];
+  const quiz = page.querySelector('[data-quiz]');
+  const submission = page.querySelector('[data-submitted]');
+  previousStep.hidden = state.step === 0;
+  nextStep.hidden = state.step === pages.length - 1;
+  nextStep.textContent = page.dataset.next;
+  nextStep.disabled = (quiz && !quizzes.get(quiz.dataset.quiz).complete()) || (submission && !submission.checked);
+}
+
+for (const checkbox of document.querySelectorAll('[data-submitted]')) {
+  const id = checkbox.dataset.submitted;
+  checkbox.checked = state.submitted[id] === true;
+  checkbox.addEventListener('change', () => {
+    state.submitted[id] = checkbox.checked;
+    updateNavigation();
+    save();
+  });
+}
+for (const button of document.querySelectorAll('[data-copy-caption]')) {
+  button.addEventListener('click', async () => {
+    const section = button.closest('.submission');
+    const caption = section.querySelector('textarea');
+    const status = section.querySelector('[data-copy-status]');
+    try {
+      await navigator.clipboard.writeText(caption.value);
+      status.textContent = 'Шаблон скопирован';
+    } catch {
+      caption.focus();
+      caption.select();
+      status.textContent = 'Скопируй выделенный текст';
+    }
+  });
+}
+function showStep(focus) {
+  const page = pages[state.step];
+  for (const video of document.querySelectorAll('video')) {
+    if (!page.contains(video)) video.pause();
+  }
+  pages.forEach((item, index) => { item.hidden = index !== state.step; });
+  progressLabel.textContent = 'Шаг ' + (state.step + 1) + ' из ' + pages.length;
+  updateNavigation();
+  if (page.id === 'warmup-practice') page.querySelector('details').open = true;
+  if (focus) {
+    page.querySelector('h2').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  save();
+}
+previousStep.addEventListener('click', () => { state.step -= 1; showStep(true); });
+nextStep.addEventListener('click', () => { state.step += 1; showStep(true); });
+showStep(false);
+</script><script>
+      document.getElementById('day-two-start').addEventListener('click', () => {
+        parent.postMessage("kofeynaya:open-day-two", '*');
+      });
+    </script></body></html>
